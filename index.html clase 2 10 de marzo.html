@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Producto - Notebook ASUS Vivobook</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+ 
+        main {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        #product-title {
+            font-size: 2.5em;
+            color: #2c3e50;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        
+        #product-image {
+            max-width: 400px;
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            display: block;
+            margin: 0 auto;
+        }
+
+        
+        section h2 {
+            font-family: 'Arial', sans-serif;
+            font-size: 1.5em;
+            color: #34495e;
+            margin-bottom: 10px;
+        }
+
+        #DESCRIPCION ASUS VIVOBOOK {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-family: 'Verdana', sans-serif;
+            font-size: 1em;
+            line-height: 1.6;
+        }
+
+        
+        #product-link {
+            color: #007bff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        #product-link:hover {
+            color: #dc3545;
+            text-decoration: underline;
+        }
+
+        
+        #product-price {
+            font-size: 2em;
+            color: #e74c3c;
+            font-weight: bold;
+            display: inline-block;
+            margin-left: 10px;
+        }
+
+       
+        #reviews-section, #rating-form {
+            border: 2px solid #ddd;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            background-color: #ffffff;
+        }
+
+        #reviews-list p {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+      
+        #rating-form label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        #rating-form input, #rating-form select, #rating-form textarea {
+            width: 100%;
+            padding: 12px;
+            font-size: 1.1em;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+
+        #rating-form button {
+            padding: 12px 20px;
+            font-size: 1.1em;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+
+        #rating-form button[type="reset"] {
+            background-color: #6c757d;
+        }
+
+        #rating-form button:hover {
+            opacity: 0.9;
+        }
+    </style>
+            </head>
+            <body>
+                <main>
+                    <h1 id="product-title">ASUS Vivobook</h1>
+
+                    <figure>
+                        <img id="product-image" src="https://s3-sa-east-1.amazonaws.com/saasargentina/W5qksbPU8Bymj5nCapUX/imagen" alt="Foto del producto" width="300" />
+                        <figcaption>Imagen ilustrativa del producto</figcaption>
+                    </figure>
+
+                
+                    <section>
+                        <h2>Descripción</h2>
+                        <ul id="DESCRIPCION ASUS VIVOBOOK">
+                            <li>Rendimiento: Procesadores Intel Core de 12a/13a Gen o AMD Ryzen 5/7/9, con opciones de IA.</li>
+                            <li>Memoria y Almacenamiento: Generalmente desde 8GB hasta 32GB/64GB RAM y discos SSD NVMe rápidos.</li>
+                            <li>Pantalla: Tecnología OLED en modelos de gama alta, resoluciones FHD/2.8K, 16:10 y altas tasas de refresco (90Hz-120Hz).</li>
+                        </ul>
+                    </section>
+
+                    <p>Visita el sitio del fabricante: <a id="product-link" href="https://www.asus.com/ar/" target="_blank" rel="noopener">www.asus.com/ar/</a></p>
+
+                    <p><strong>Precio:</strong> $<span id="product-price">1.000.000</span></p>
+
+                    <section>
+                        <h2>Deja tu Calificación</h2>
+                        <form id="rating-form">
+                            <div>
+                                <label for="name">Nombre:</label>
+                                <input type="text" id="name" name="name" required>
+                            </div>
+
+                            <div>
+                                <label for="rating">Calificación (1-5):</label>
+                                <select id="rating" name="rating" required>
+                                    <option value="">-- Selecciona una calificación --</option>
+                                    <option value="1">⭐ 1 - No me gustó</option>
+                                    <option value="2">⭐⭐ 2 - Podría ser mejor</option>
+                                    <option value="3">⭐⭐⭐ 3 - Está bien</option>
+                                    <option value="4">⭐⭐⭐⭐ 4 - Me gustó mucho</option>
+                                    <option value="5">⭐⭐⭐⭐⭐ 5 - Excelente</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="comment">Comentario:</label>
+                                <textarea id="comment" name="comment" rows="4" cols="50" placeholder="Comparte tu experiencia con este producto..."></textarea>
+                            </div>
+
+                            <button type="submit">Enviar Calificación</button>
+                            <button type="reset">Limpiar</button>
+                        </form>
+                    </section>
+
+                
+                    <section id="reviews-section">
+                        <h2>Reseñas de Clientes</h2>
+                        <div id="reviews-list">
+                            
+                        </div>
+                    </section>
+                </main>
+
+                <script>
+                    
+                    function generateStars(rating) {
+                        const stars = '⭐'.repeat(rating);
+                        return `${stars} (${rating}/5)`;    
+                    }
+
+                
+                    function saveReview(name, rating, comment) {
+                        const reviews = JSON.parse(localStorage.getItem('productReviews') || '[]');
+                        const newReview = {
+                            id: Date.now(),
+                            name: name,
+                            rating: parseInt(rating),
+                            comment: comment,
+                            date: new Date().toLocaleDateString('es-ES')
+                        };
+                        reviews.push(newReview);
+                        localStorage.setItem('productReviews', JSON.stringify(reviews));
+                    }
+
+                
+                    function displayReviews() {
+                        const reviewsList = document.getElementById('reviews-list');
+                        const reviews = JSON.parse(localStorage.getItem('productReviews') || '[]');
+
+                        if (reviews.length === 0) {
+                            reviewsList.innerHTML = '<p>No hay reseñas aún. ¡Sé el primero en calificar!</p>';
+                            return;
+                        }
+
+                        reviewsList.innerHTML = reviews.map(review => `
+                            <article class="review">
+                                <h3>${review.name}</h3>
+                                <p>${generateStars(review.rating)}</p>
+                                <p>${review.comment}</p>
+                                <small>Publicado el ${review.date}</small>
+                            </article>
+                        `).join('');
+                    }
+
+                    
+                    document.getElementById('rating-form').addEventListener('submit', function(e) {
+                        e.preventDefault();
+
+                        const name = document.getElementById('name').value.trim();
+                        const rating = document.getElementById('rating').value;
+                        const comment = document.getElementById('comment').value.trim();
+
+                        if (name && rating && comment) {
+                            saveReview(name, rating, comment);
+                            displayReviews();
+                            this.reset();
+                            alert('¡Gracias por tu reseña!');
+                        } else {
+                            alert('Por favor completa todos los campos.');
+                        }
+                    });
+
+                    document.addEventListener('DOMContentLoaded', displayReviews);
+                </script>
+</body>
+</html>

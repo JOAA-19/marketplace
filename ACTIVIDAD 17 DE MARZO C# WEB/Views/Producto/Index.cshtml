@@ -1,0 +1,49 @@
+﻿@model IEnumerable<ACTIVIDAD_17_DE_MARZO_C__WEB.Models.producto>
+
+@{
+        ViewData["title"] = "Index producto";
+    }
+    
+    <h1>Listado de producto</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                html.DisplayNameFor(model => model.Id)
+            </tr>
+            <tr>
+                html.DisplayNameFor(model => model.Nombre)
+            </tr>
+            <tr>
+                html.DisplayNameFor(model => model.Descripcion)
+            </tr>
+            <tr>
+                html.DisplayNameFor(model => model.Precio)
+            </tr>
+
+        </thead>
+        <tbody>
+        @foreach(var item in Model)
+        {
+            <tr>
+                <td>
+                    html.DisplayNameFor(model => model.Id)
+                </td>
+                <td>
+                    html.DisplayNameFor(model => model.Nombre)
+                </td>
+                <td>
+                    html.DisplayNameFor(model => model.Descripcion)
+                </td>
+                <td>
+                    html.DisplayNameFor(model => model.Precio)
+                </td>
+                <th>
+					@Html.ActionLink("ver", "details", new {id = item.id})
+                </th>
+            </tr>
+            
+
+
+        }
+        </tbody>

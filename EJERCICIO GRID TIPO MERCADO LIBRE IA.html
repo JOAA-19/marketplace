@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Producto - ASUS Vivobook</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #ebebeb;
+}
+
+/* HEADER tipo marketplace */
+header {
+    background: #ffe600;
+    padding: 15px;
+    text-align: center;
+    font-weight: bold;
+}
+
+/* CONTENEDOR */
+main {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+    max-width: 1100px;
+    margin: 20px auto;
+    padding: 20px;
+}
+
+/* CARD PRINCIPAL */
+.producto {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+/* IMAGEN */
+.producto img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+/* INFO */
+.info h1 {
+    margin-top: 0;
+}
+
+.precio {
+    font-size: 2em;
+    color: #00a650;
+    font-weight: bold;
+}
+
+button {
+    background: #3483fa;
+    color: white;
+    border: none;
+    padding: 12px;
+    width: 100%;
+    font-size: 1em;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* DESCRIPCIÓN */
+.descripcion {
+    grid-column: span 2;
+    margin-top: 20px;
+}
+
+/* SIDEBAR */
+.sidebar {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+/* FORM */
+input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+}
+
+/* REVIEWS */
+.review {
+    border-top: 1px solid #ddd;
+    padding: 10px 0;
+}
+
+/* 📱 RESPONSIVE */
+@media (max-width: 768px) {
+    main {
+        grid-template-columns: 1fr;
+    }
+
+    .producto {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>🛒 Mi Marketplace</header>
+
+<main>
+
+<!-- PRODUCTO -->
+<div class="producto">
+    <img src="https://s3-sa-east-1.amazonaws.com/saasargentina/W5qksbPU8Bymj5nCapUX/imagen">
+
+    <div class="info">
+        <h1>ASUS Vivobook</h1>
+        <p class="precio">$1.000.000</p>
+        <button>Comprar ahora</button>
+    </div>
+
+    <div class="descripcion">
+        <h2>Descripción</h2>
+        <ul>
+            <li>Intel Core / Ryzen</li>
+            <li>Hasta 32GB RAM</li>
+            <li>Pantalla OLED</li>
+        </ul>
+    </div>
+</div>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <h2>Calificar</h2>
+
+    <form id="form">
+        <input type="text" id="name" placeholder="Nombre" required>
+
+        <select id="rating" required>
+            <option value="">Calificación</option>
+            <option value="1">⭐</option>
+            <option value="2">⭐⭐</option>
+            <option value="3">⭐⭐⭐</option>
+            <option value="4">⭐⭐⭐⭐</option>
+            <option value="5">⭐⭐⭐⭐⭐</option>
+        </select>
+
+        <textarea id="comment" placeholder="Comentario"></textarea>
+
+        <button type="submit">Enviar</button>
+    </form>
+
+    <h2>Reseñas</h2>
+    <div id="reviews"></div>
+</div>
+
+</main>
+
+<script>
+function stars(n){ return "⭐".repeat(n); }
+
+function save(name, rating, comment){
+    let r = JSON.parse(localStorage.getItem("r")) || [];
+    r.push({name, rating, comment});
+    localStorage.setItem("r", JSON.stringify(r));
+}
+
+function show(){
+    let r = JSON.parse(localStorage.getItem("r")) || [];
+    let div = document.getElementById("reviews");
+
+    div.innerHTML = r.map(x =>
+        `<div class="review">
+            <b>${x.name}</b>
+            <p>${stars(x.rating)}</p>
+            <p>${x.comment}</p>
+        </div>`
+    ).join("");
+}
+
+document.getElementById("form").addEventListener("submit", e=>{
+    e.preventDefault();
+
+    let n = name.value;
+    let r = rating.value;
+    let c = comment.value;
+
+    if(n && r && c){
+        save(n,r,c);
+        show();
+        e.target.reset();
+    }
+});
+
+show();
+</script>
+
+</body>
+</html>

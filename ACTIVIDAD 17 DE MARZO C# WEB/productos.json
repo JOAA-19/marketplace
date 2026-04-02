@@ -1,0 +1,14 @@
+{
+  {
+    "Id": 1,
+    "Nombre": "Producto 1",
+    "Descripcion": "Descri 1",
+    "Precio": 1000
+  }
+  {
+    "Id": 2,
+    "Nombre": "Producto 2",
+    "Descripcion": "Descri 2",
+    "Precio": 2000
+  }
+}

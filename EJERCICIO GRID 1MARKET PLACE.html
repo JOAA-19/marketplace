@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Producto - Notebook ASUS Vivobook</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+
+        /* 🔥 GRID PRINCIPAL */
+        main {
+            display: grid;
+            grid-template-areas:
+                "titulo titulo"
+                "imagen info"
+                "descripcion descripcion"
+                "form form"
+                "reviews reviews";
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        #product-title {
+            grid-area: titulo;
+            font-size: 2.5em;
+            text-align: center;
+        }
+
+        figure {
+            grid-area: imagen;
+            text-align: center;
+        }
+
+        #product-image {
+            max-width: 100%;
+            border-radius: 10px;
+        }
+
+        /* INFO AL LADO DE LA IMAGEN */
+        .info {
+            grid-area: info;
+            padding: 10px;
+        }
+
+        #descripcion-asus {
+            grid-area: descripcion;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        #rating-form {
+            grid-area: form;
+        }
+
+        #reviews-section {
+            grid-area: reviews;
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        #product-price {
+            font-size: 2em;
+            color: red;
+            font-weight: bold;
+        }
+
+        #product-link {
+            color: blue;
+        }
+
+        /* FORM */
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+
+        button {
+            padding: 10px;
+            cursor: pointer;
+        }
+
+        /* REVIEWS */
+        .review {
+            border-bottom: 1px solid #ccc;
+            padding: 10px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<main>
+    <h1 id="product-title">ASUS Vivobook</h1>
+
+    <figure>
+        <img id="product-image" src="https://s3-sa-east-1.amazonaws.com/saasargentina/W5qksbPU8Bymj5nCapUX/imagen">
+        <figcaption>Imagen del producto</figcaption>
+    </figure>
+
+    <div class="info">
+        <p><strong>Precio:</strong> $<span id="product-price">1.000.000</span></p>
+        <p>
+            <a id="product-link" href="https://www.asus.com/ar/" target="_blank">
+                Ver sitio oficial
+            </a>
+        </p>
+    </div>
+
+    <section>
+        <h2>Descripción</h2>
+        <ul id="descripcion-asus">
+            <li>Procesadores Intel Core o Ryzen</li>
+            <li>Hasta 32GB RAM</li>
+            <li>Pantalla OLED</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Deja tu Calificación</h2>
+        <form id="rating-form">
+            <input type="text" id="name" placeholder="Nombre" required>
+
+            <select id="rating" required>
+                <option value="">Calificación</option>
+                <option value="1">⭐ 1</option>
+                <option value="2">⭐⭐ 2</option>
+                <option value="3">⭐⭐⭐ 3</option>
+                <option value="4">⭐⭐⭐⭐ 4</option>
+                <option value="5">⭐⭐⭐⭐⭐ 5</option>
+            </select>
+
+            <textarea id="comment" placeholder="Comentario"></textarea>
+
+            <button type="submit">Enviar</button>
+            <button type="reset">Limpiar</button>
+        </form>
+    </section>
+
+    <section id="reviews-section">
+        <h2>Reseñas</h2>
+        <div id="reviews-list"></div>
+    </section>
+</main>
+
+<script>
+function generateStars(rating) {
+    return "⭐".repeat(rating);
+}
+
+function saveReview(name, rating, comment) {
+    let reviews = JSON.parse(localStorage.getItem("reviews")) || [];
+    reviews.push({ name, rating, comment });
+    localStorage.setItem("reviews", JSON.stringify(reviews));
+}
+
+function showReviews() {
+    let reviews = JSON.parse(localStorage.getItem("reviews")) || [];
+    let container = document.getElementById("reviews-list");
+
+    container.innerHTML = reviews.map(r =>
+        `<div class="review">
+            <strong>${r.name}</strong>
+            <p>${generateStars(r.rating)}</p>
+            <p>${r.comment}</p>
+        </div>`
+    ).join("");
+}
+
+document.getElementById("rating-form").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let rating = document.getElementById("rating").value;
+    let comment = document.getElementById("comment").value;
+
+    if(name && rating && comment){
+        saveReview(name, rating, comment);
+        showReviews();
+        this.reset();
+    }
+});
+
+showReviews();
+</script>
+
+</body>
+</html>
